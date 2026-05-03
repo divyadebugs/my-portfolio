@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Divya VT — Data Science & Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0f1b2d;
+    --navy-mid: #1a2d45;
+    --teal: #0fa87e;
+    --teal-light: #1dc99a;
+    --cream: #f9f5ef;
+    --cream-dark: #ede8df;
+    --text-dark: #0f1b2d;
+    --text-mid: #3d4f63;
+    --text-muted: #6b7f94;
+    --white: #ffffff;
+    --accent-coral: #e8694a;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 5vw;
+    background: rgba(15,27,45,0.96);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--teal-light); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 5vw 5rem;
+    gap: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -20%; right: -5%;
+    width: 55vw; height: 110vh;
+    background: radial-gradient(ellipse at 60% 40%, rgba(15,168,126,0.13) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 1.2rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid rgba(15,168,126,0.35);
+    border-radius: 2rem;
+  }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    color: var(--white);
+    line-height: 1.06;
+    margin-bottom: 0.6rem;
+  }
+  .hero-name em {
+    color: var(--teal-light);
+    font-style: italic;
+  }
+  .hero-title {
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+    margin-bottom: 1.8rem;
+    letter-spacing: 0.01em;
+  }
+  .hero-statement {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.82);
+    max-width: 480px;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 0.8rem 1.8rem;
+    background: var(--teal);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 0.35rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--teal-light); transform: translateY(-2px); }
+  .btn-outline {
+    padding: 0.8rem 1.8rem;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    border-radius: 0.35rem;
+    font-weight: 500;
+    font-size: 0.92rem;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--teal-light); color: var(--teal-light); }
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 1.2rem;
+    padding: 2rem;
+    width: 100%;
+    max-width: 360px;
+  }
+  .stat-row { display: flex; flex-direction: column; gap: 1.2rem; }
+  .stat-item { display: flex; align-items: center; gap: 1rem; }
+  .stat-icon {
+    width: 42px; height: 42px;
+    background: rgba(15,168,126,0.15);
+    border-radius: 0.6rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .stat-icon svg { width: 20px; height: 20px; stroke: var(--teal-light); fill: none; stroke-width: 2; }
+  .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.45); margin-bottom: 0.1rem; }
+  .stat-val { font-size: 1.05rem; color: var(--white); font-weight: 500; }
+  .hero-divider { height: 1px; background: rgba(255,255,255,0.07); margin: 1.2rem 0; }
+
+  /* SECTION LAYOUT */
+  section { padding: 6rem 5vw; }
+  .section-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.6rem;
+  }
+  .section-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.15;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1.05rem;
+    color: var(--text-mid);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  /* ABOUT */
+  .about-section { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 4rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+  .about-pull {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+    line-height: 1.3;
+    color: var(--navy);
+    font-style: italic;
+    padding-right: 2rem;
+    border-right: 3px solid var(--teal);
+  }
+  .about-body { font-size: 1.02rem; color: var(--text-mid); line-height: 1.85; }
+  .about-body p + p { margin-top: 1.2rem; }
+  .highlight-chip {
+    display: inline-block;
+    background: rgba(15,168,126,0.1);
+    color: var(--teal);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: 2rem;
+    margin: 0.15rem;
+  }
+  .chips-row { margin-top: 1.5rem; }
+
+  /* SKILLS */
+  .skills-section { background: var(--cream); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .skill-card {
+    background: var(--white);
+    border-radius: 1rem;
+    padding: 1.8rem;
+    border: 1px solid var(--cream-dark);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(15,27,45,0.09); }
+  .skill-card-icon {
+    width: 44px; height: 44px;
+    border-radius: 0.7rem;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+  }
+  .icon-teal { background: rgba(15,168,126,0.12); }
+  .icon-navy { background: rgba(15,27,45,0.08); }
+  .icon-coral { background: rgba(232,105,74,0.1); }
+  .skill-card-icon svg { width: 22px; height: 22px; stroke-width: 1.8; fill: none; }
+  .icon-teal svg { stroke: var(--teal); }
+  .icon-navy svg { stroke: var(--navy); }
+  .icon-coral svg { stroke: var(--accent-coral); }
+  .skill-cat { font-weight: 600; font-size: 0.95rem; color: var(--text-dark); margin-bottom: 0.8rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag {
+    font-size: 0.8rem;
+    background: var(--cream);
+    color: var(--text-mid);
+    padding: 0.25rem 0.65rem;
+    border-radius: 2rem;
+    border: 1px solid var(--cream-dark);
+    font-weight: 500;
+  }
+
+  /* EXPERIENCE */
+  .exp-section { background: var(--white); }
+  .exp-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 2.5rem; }
+  .exp-card {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .exp-card:last-child { border-bottom: none; padding-bottom: 0; }
+  .exp-meta { padding-top: 0.3rem; }
+  .exp-period {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.4rem;
+  }
+  .exp-org {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+  .exp-tag {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2rem;
+    background: rgba(15,168,126,0.1);
+    color: var(--teal);
+    letter-spacing: 0.04em;
+  }
+  .exp-role {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem;
+    color: var(--text-dark);
+    margin-bottom: 0.6rem;
+    line-height: 1.25;
+  }
+  .exp-summary { font-size: 0.97rem; color: var(--text-mid); margin-bottom: 1rem; }
+  .exp-bullets { list-style: none; margin-bottom: 1rem; }
+  .exp-bullets li {
+    font-size: 0.93rem;
+    color: var(--text-mid);
+    padding: 0.3rem 0 0.3rem 1.4rem;
+    position: relative;
+    line-height: 1.65;
+  }
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--teal);
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  .tech-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+  .tech-pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.3rem;
+    background: var(--navy);
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.04em;
+  }
+
+  /* ACHIEVEMENTS */
+  .ach-section { background: var(--navy); }
+  .ach-section .section-label { color: var(--teal-light); }
+  .ach-section .section-heading { color: var(--white); }
+  .ach-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .ach-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 1rem;
+    padding: 2rem;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .ach-card:hover { background: rgba(255,255,255,0.08); transform: translateY(-3px); }
+  .ach-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    color: var(--teal-light);
+    line-height: 1;
+    margin-bottom: 0.8rem;
+  }
+  .ach-title {
+    font-weight: 600;
+    font-size: 0.97rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .ach-desc { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+  /* EDUCATION */
+  .edu-section { background: var(--cream); }
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .edu-card {
+    background: var(--white);
+    border-radius: 1rem;
+    padding: 2rem;
+    border: 1px solid var(--cream-dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .edu-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--teal);
+  }
+  .edu-degree {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+  }
+  .edu-inst { font-size: 0.92rem; color: var(--teal); font-weight: 600; margin-bottom: 0.25rem; }
+  .edu-period { font-size: 0.82rem; color: var(--text-muted); }
+  .edu-gpa {
+    display: inline-block;
+    margin-top: 1rem;
+    background: rgba(15,168,126,0.1);
+    color: var(--teal);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.25rem 0.7rem;
+    border-radius: 2rem;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--white);
+    text-align: center;
+  }
+  .contact-section .section-heading { max-width: 600px; margin: 0 auto 1rem; }
+  .contact-section .section-sub { margin: 0 auto 2.5rem; }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: 1.5px solid var(--cream-dark);
+    border-radius: 0.5rem;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    font-size: 0.92rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-link:hover { border-color: var(--teal); color: var(--teal); }
+  .contact-link svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    text-align: center;
+    padding: 2rem 5vw;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.35);
+  }
+  footer span { color: var(--teal-light); }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding-top: 8rem; }
+    .hero-visual { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-pull { border-right: none; border-left: 3px solid var(--teal); padding: 0 0 0 1.2rem; }
+    .exp-card { grid-template-columns: 1fr; gap: 0.5rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Divya <span>VT</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Pre-final Year · CSE &amp; Data Science</div>
+    <h1 class="hero-name">Building <em>smart</em><br>systems with data.</h1>
+    <p class="hero-title">Software Engineer · Data Science Practitioner · Student Leader</p>
+    <p class="hero-statement">
+      I'm Divya VT — a Computer Science and Data Science student with a knack for turning raw data into real-world impact. Whether it's engineering backend systems, conducting AI research, or leading a 50-person creative team, I bring both technical depth and human-centered thinking to everything I build.
+    </p>
+    <div class="hero-cta-group">
+      <a href="#experience" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div>
+            <div class="stat-label">Academic Performance</div>
+            <div class="stat-val">CGPA 9.0 — Top of Class</div>
+          </div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <div>
+            <div class="stat-label">Dual Degrees</div>
+            <div class="stat-val">GCT + IIT Madras</div>
+          </div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <div class="stat-label">Team Leadership</div>
+            <div class="stat-val">50+ Members Led</div>
+          </div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div>
+            <div class="stat-label">Competitive Reach</div>
+            <div class="stat-val">Top 105 / 21,000+ applicants</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="section-label">About Me</div>
+  <h2 class="section-heading">More than a student.<br>A builder.</h2>
+  <div class="about-grid">
+    <div class="about-pull">
+      "I don't just study data science — I use it to solve problems that matter."
+    </div>
+    <div class="about-body">
+      <p>
+        I'm pursuing dual degrees in Computer Science at Gnanamani College of Technology and Data Science & Applications at IIT Madras — not because I had to, but because I genuinely love the intersection of code, data, and insight.
+      </p>
+      <p>
+        In the past year alone, I've built backend systems for a fintech startup, contributed to published AI security research, and led digital media strategy for a 50-member club. I'm the kind of person who reads about ransomware negotiation tactics out of sheer curiosity and then writes a research paper about it.
+      </p>
+      <p>
+        What drives me is the belief that technology only matters when it makes real things better — faster decisions, safer systems, smarter products. I want to be the engineer who bridges the gap between what data can reveal and what teams can actually use.
+      </p>
+      <div class="chips-row">
+        <span class="highlight-chip">Data Science</span>
+        <span class="highlight-chip">Backend Engineering</span>
+        <span class="highlight-chip">AI Research</span>
+        <span class="highlight-chip">Leadership</span>
+        <span class="highlight-chip">Salesforce Certified</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-label">Capabilities</div>
+  <h2 class="section-heading">What I bring to the table</h2>
+  <p class="section-sub">A focused toolkit built across coursework, internships, and independent research.</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-icon icon-teal">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="skill-cat">Data Science & ML</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">Scikit-learn</span>
+        <span class="skill-tag">Matplotlib</span>
+        <span class="skill-tag">Statistical Modeling</span>
+        <span class="skill-tag">Model Evaluation</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon icon-navy">
+        <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <div class="skill-cat">Software Engineering</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">C</span>
+        <span class="skill-tag">REST APIs</span>
+        <span class="skill-tag">HTML/CSS</span>
+        <span class="skill-tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon icon-teal">
+        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+      </div>
+      <div class="skill-cat">Databases</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">MongoDB</span>
+        <span class="skill-tag">ERP Integration</span>
+        <span class="skill-tag">Database Design</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon icon-coral">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+      </div>
+      <div class="skill-cat">Platforms & Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Git &amp; GitHub</span>
+        <span class="skill-tag">Salesforce</span>
+        <span class="skill-tag">Data Cloud</span>
+        <span class="skill-tag">Agentforce</span>
+        <span class="skill-tag">Prompt Engineering</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon icon-navy">
+        <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      </div>
+      <div class="skill-cat">Research & Communication</div>
+      <div class="skill-tags">
+        <span class="skill-tag">AI Security Research</span>
+        <span class="skill-tag">Technical Writing</span>
+        <span class="skill-tag">Data Analysis</span>
+        <span class="skill-tag">Public Speaking</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon icon-coral">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+      </div>
+      <div class="skill-cat">Leadership</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Team Management</span>
+        <span class="skill-tag">Mentoring</span>
+        <span class="skill-tag">Digital Strategy</span>
+        <span class="skill-tag">Content Branding</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-section" id="experience">
+  <div class="section-label">Work & Research</div>
+  <h2 class="section-heading">Where I've made an impact</h2>
+  <div class="exp-list">
+
+    <div class="exp-card">
+      <div class="exp-meta">
+        <div class="exp-period">Aug – Sep 2025</div>
+        <div class="exp-org">Bluestock · Bengaluru</div>
+        <div class="exp-tag">Internship</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Software Development Engineer Intern</div>
+        <p class="exp-summary">Contributed to a real-time financial data platform, working across backend features and performance optimization to improve how traders and analysts interact with live market data.</p>
+        <ul class="exp-bullets">
+          <li>Designed and optimized backend features in Java and Python, improving data processing speed for real-time financial applications</li>
+          <li>Built and maintained REST API endpoints that enhanced system reliability and user experience across the platform</li>
+          <li>Collaborated with senior engineers to identify performance bottlenecks and deliver measurable improvements to response times</li>
+        </ul>
+        <div class="tech-pills">
+          <span class="tech-pill">Java</span>
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">REST APIs</span>
+          <span class="tech-pill">Backend Engineering</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-meta">
+        <div class="exp-period">Jun 2025</div>
+        <div class="exp-org">Visteria · Chennai</div>
+        <div class="exp-tag">Internship</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">ERP Development Intern</div>
+        <p class="exp-summary">Worked on enterprise resource planning systems, bridging the gap between database architecture and frontend usability for business-critical workflows.</p>
+        <ul class="exp-bullets">
+          <li>Contributed to ERP module development, including business logic and workflow automation features</li>
+          <li>Improved database integration pipelines, ensuring data consistency across interconnected modules</li>
+          <li>Enhanced UI components to improve operational efficiency for end users</li>
+        </ul>
+        <div class="tech-pills">
+          <span class="tech-pill">ERP Systems</span>
+          <span class="tech-pill">Database Integration</span>
+          <span class="tech-pill">UI Development</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-meta">
+        <div class="exp-period">Mar – Apr 2025</div>
+        <div class="exp-org">Independent Research</div>
+        <div class="exp-tag">Research</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">AI Research Assistant</div>
+        <p class="exp-summary">Dove deep into the emerging field of cybersecurity and AI, exploring how malware behaves, how ransomware negotiations unfold, and how smart cities can be protected against IoT-based threats.</p>
+        <ul class="exp-bullets">
+          <li>Researched malware analysis techniques and ransomware negotiation dynamics, contributing to a publishable research paper</li>
+          <li>Investigated IoT security vulnerabilities in smart city infrastructure, synthesizing findings into structured recommendations</li>
+          <li>Performed data analysis on threat patterns and co-authored technical research documentation</li>
+        </ul>
+        <div class="tech-pills">
+          <span class="tech-pill">Cybersecurity</span>
+          <span class="tech-pill">Data Analysis</span>
+          <span class="tech-pill">Research Writing</span>
+          <span class="tech-pill">IoT Security</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-meta">
+        <div class="exp-period">Jul 2025 – Present</div>
+        <div class="exp-org">Gnanamani College of Technology</div>
+        <div class="exp-tag">Leadership</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">President, Gnyan Media Universe</div>
+        <p class="exp-summary">Leads the college's Social Media Club, managing a team of 50+ students across content creation, branding, and digital media production.</p>
+        <ul class="exp-bullets">
+          <li>Strategizing and overseeing content and branding initiatives across all club-managed digital channels</li>
+          <li>Mentoring junior members in digital storytelling, social media strategy, and visual communication</li>
+          <li>Previously served as Vice President (Mar 2024 – Jun 2025), building the foundations that scaled the club's reach</li>
+        </ul>
+        <div class="tech-pills">
+          <span class="tech-pill">Team Leadership</span>
+          <span class="tech-pill">Digital Strategy</span>
+          <span class="tech-pill">Mentoring</span>
+          <span class="tech-pill">Brand Management</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="ach-section" id="achievements">
+  <div class="section-label">Recognition</div>
+  <h2 class="section-heading">Standout moments</h2>
+  <div class="ach-grid">
+    <div class="ach-card">
+      <div class="ach-num">105</div>
+      <div class="ach-title">ICT Academy Youth Talk 2025 — Regional Pre-Finalist</div>
+      <div class="ach-desc">Selected from over 21,000 participants across India to represent at the regional stage. Top 0.5% nationally.</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-num">9.0</div>
+      <div class="ach-title">Overall Performer & CSE Topper, 2024–2025</div>
+      <div class="ach-desc">Achieved a CGPA of 9.0 while simultaneously completing internships and leading student organizations.</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-num">☁</div>
+      <div class="ach-title">Salesforce Agentforce Specialist</div>
+      <div class="ach-desc">Certified in Data Cloud, Prompt Templates, and Agentforce — a cutting-edge credential in enterprise AI platforms.</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-num">2x</div>
+      <div class="ach-title">Winner — Multiple Paper & Project Presentations</div>
+      <div class="ach-desc">Recognized across academic competitions for the ability to communicate complex technical ideas clearly and compellingly.</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-num">IIT</div>
+      <div class="ach-title">Dual Degree at IIT Madras</div>
+      <div class="ach-desc">Enrolled in the prestigious BS in Data Science & Applications at IIT Madras alongside a full-time engineering degree.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="edu-section" id="education">
+  <div class="section-label">Education</div>
+  <h2 class="section-heading">Where the foundation was built</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">Bachelor of Computer Science and Engineering</div>
+      <div class="edu-inst">Gnanamani College of Technology</div>
+      <div class="edu-period">2023 – 2027</div>
+      <div class="edu-gpa">CGPA: 9.0</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">BS in Data Science and Applications</div>
+      <div class="edu-inst">Indian Institute of Technology, Madras</div>
+      <div class="edu-period">2024 – 2028</div>
+      <div class="edu-gpa">IIT Madras Online Programme</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-label">Let's Connect</div>
+  <h2 class="section-heading">Got a project, opportunity, or idea?</h2>
+  <p class="section-sub">I'm always open to conversations about data, technology, internships, or collaborations. Drop me a line — I reply fast.</p>
+  <div class="contact-links">
+    <a href="mailto:vtdivya202006@gmail.com" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      vtdivya202006@gmail.com
+    </a>
+    <a href="tel:+918248219435" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.09 6.09l.86-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      +91 8248219435
+    </a>
+    <a href="https://main-spray-46095194.figma.site/" target="_blank" class="contact-link">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      Portfolio Site
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed &amp; built for <span>Divya VT</span> · Data Science &amp; CSE Student · Tamil Nadu, India</p>
+  <p style="margin-top:0.4rem;font-size:0.75rem;opacity:0.5;">Tagline: <em>"Where data meets intent."</em></p>
+</footer>
+
+</body>
+</html>
